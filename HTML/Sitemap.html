@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/Template.css">
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #E8F5E9; /* Light muted green background */
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+        svg {
+            width: 90%;
+            max-width: 1200px; /* Increased max-width */
+            height: auto;
+            margin: 20px auto;
+            display: block;
+        }
+        .node {
+            fill: #87CEEB; /* Light blue for all other nodes */
+            stroke: black;
+            stroke-width: 2;
+            cursor: pointer;
+            transition: fill 0.3s;
+            rx: 10;
+            ry: 10;
+        }
+        .node:hover {
+            fill: #ADD8E6; /* Hover effect */
+        }
+        .home-node, .splash-node {
+            fill: #a855f7; /* Purple for Home and Splash Screen */
+            stroke: black;
+        }
+        text {
+            font-size: 14px;
+            font-weight: bold;
+            text-anchor: middle;
+            fill: black;
+            pointer-events: none; /* Prevent text from blocking clicks */
+        }
+        line {
+            stroke: black;
+            stroke-width: 2;
+        }
+        footer {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        footer a {
+            color: #a855f7;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        /* Farmly Logo */
+        .farmly-text {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2.5em;
+            font-family: 'Pacifico', cursive;
+            color: #2ecc71;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <a href="index.html" class="logo-link">
+                    <!-- <span class="brand-first">farmly</span> -->
+                    <img src="../Images/Farmly Logo Main.png" alt="Logo" class="logo-image">
+                    <!-- <span class="brand-first"><b>green</b></span><span class="brand-second"><b>Mart.lk</b></span> -->
+                    <span class="brand-first">farmly</span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="desktop-nav">
+                    <a href="HomePage.html" class="nav-item">Home</a>
+                    <a href="Table.html" class="nav-item">Table</a>
+                    <a href="profile.html" class="nav-item">User Profile</a>
+                    <a href="Feedback.html" class="nav-item">Feedback</a>
+                    <a href="Sitemap.html" class="nav-item">Sitemap</a>
+                    <a href="Team.html" class="nav-item">Team</a>
+                    
+                    <a href="Store.html" class="shop-button">
+                        <span>Shop Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Mobile Hamburger Button -->
+                <button 
+                    class="menu-button"
+                    onclick="toggleMobileMenu()"
+                    aria-label="Toggle navigation menu"
+                >
+                    <i id="menuIcon" class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu">
+                <div class="mobile-menu-items">
+                    <a href="HomePage.html" class="nav-item">Home</a>
+                    <a href="Table.html" class="nav-item">Table</a>
+                    <a href="profile.html" class="nav-item">User Profile</a>
+                    <a href="Feedback.html" class="nav-item">Feedback</a>
+                    <a href="Sitemap.html" class="nav-item">Sitemap</a>
+                    <a href="Team.html" class="nav-item">Team</a>
+                    <div class="mobile-buttons">
+                        <a href="Store.html" class="shop-button">
+                            <span>Shop Now</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Farmly Logo -->
+    <div class="farmly-text">Farmly</div>
+
+    <!-- Expanded SVG Canvas -->
+    <svg viewBox="0 0 1200 800"> <!-- Increased viewBox size -->
+        <!-- Splash Screen -->
+        <a href="splash.html">
+            <g class="node-group">
+                <rect class="splash-node" x="50" y="50" width="120" height="50" rx="10" ry="10" />
+                <text x="110" y="80">Splash Screen</text>
+            </g>
+        </a>
+
+        <!-- Home -->
+        <a href="home.html">
+            <g class="home-group">
+                <rect class="home-node" x="200" y="50" width="120" height="50" rx="10" ry="10" />
+                <text x="260" y="80">Home</text>
+            </g>
+        </a>
+
+        <!-- Connection: Splash to Home -->
+        <line x1="170" y1="75" x2="200" y2="75" />
+
+        <!-- Nodes connected to Home -->
+        <a href="shop.html">
+            <g class="node-group">
+                <rect class="node" x="400" y="200" width="120" height="50" rx="10" ry="10" />
+                <text x="460" y="230">Shop</text>
+            </g>
+        </a>
+        <a href="table.html">
+            <g class="node-group">
+                <rect class="node" x="550" y="200" width="120" height="50" rx="10" ry="10" />
+                <text x="610" y="230">Table</text>
+            </g>
+        </a>
+        <a href="../Html/user_profile.html">
+            <g class="node-group">
+                <rect class="node" x="700" y="200" width="120" height="50" rx="10" ry="10" />
+                <text x="760" y="230">User Profile</text>
+            </g>
+        </a>
+        <a href="feedback.html">
+            <g class="node-group">
+                <rect class="node" x="850" y="200" width="120" height="50" rx="10" ry="10" />
+                <text x="910" y="230">Feedback</text>
+            </g>
+        </a>
+        <a href="../Html/Sitemap.html">
+            <g class="node-group">
+                <rect class="node" x="50" y="350" width="120" height="50" rx="10" ry="10" />
+                <text x="110" y="380">Sitemap</text>
+            </g>
+        </a>
+        <a href="team.html">
+            <g class="node-group">
+                <rect class="node" x="200" y="350" width="120" height="50" rx="10" ry="10" />
+                <text x="260" y="380">Team</text>
+            </g>
+        </a>
+        <a href="home.html">
+            <g class="node-group">
+                <rect class="node" x="350" y="350" width="120" height="50" rx="10" ry="10" />
+                <text x="410" y="380">Home 2</text>
+            </g>
+        </a>
+
+        <!-- Connections: Home to Shop, Table, etc. -->
+        <line x1="260" y1="100" x2="460" y2="200" />
+        <line x1="260" y1="100" x2="610" y2="200" />
+        <line x1="260" y1="100" x2="760" y2="200" />
+        <line x1="260" y1="100" x2="910" y2="200" />
+        <line x1="260" y1="100" x2="110" y2="350" />
+        <line x1="260" y1="100" x2="260" y2="350" />
+        <line x1="260" y1="100" x2="410" y2="350" />
+
+        <!-- Nodes connected to Home 2 -->
+        <a href="benefits.html">
+            <g class="node-group">
+                <rect class="node" x="500" y="500" width="120" height="50" rx="10" ry="10" />
+                <text x="560" y="530">Benefits</text>
+            </g>
+        </a>
+        <a href="labels.html">
+            <g class="node-group">
+                <rect class="node" x="650" y="500" width="120" height="50" rx="10" ry="10" />
+                <text x="710" y="530">Labels</text>
+            </g>
+        </a>
+        <a href="lifestyle.html">
+            <g class="node-group">
+                <rect class="node" x="800" y="500" width="120" height="50" rx="10" ry="10" />
+                <text x="860" y="530">Lifestyle</text>
+            </g>
+        </a>
+        <a href="practices.html">
+            <g class="node-group">
+                <rect class="node" x="950" y="500" width="120" height="50" rx="10" ry="10" />
+                <text x="1010" y="530">Practices</text>
+            </g>
+        </a>
+
+        <!-- Connections: Home 2 to Benefits, Labels, etc. -->
+        <line x1="410" y1="400" x2="560" y2="500" />
+        <line x1="410" y1="400" x2="710" y2="500" />
+        <line x1="410" y1="400" x2="860" y2="500" />
+        <line x1="410" y1="400" x2="1010" y2="500" />
+
+        <!-- Shop to Checkout -->
+        <a href="checkout.html">
+            <g class="node-group">
+                <rect class="node" x="400" y="600" width="120" height="50" rx="10" ry="10" />
+                <text x="460" y="630">Checkout</text>
+            </g>
+        </a>
+
+        <!-- Connection: Shop to Checkout -->
+        <line x1="460" y1="250" x2="460" y2="600" />
+    </svg>
+         <footer id="contact">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>About Us</h3>
+                    <p>Bringing Nature's Best to Your Plate: Where Freshness Meets Flavor. We are team farmly.lk</p>
+                    <div class="contact">
+                        <span><i class="fas fa-phone"></i> 076-327-9446</span>
+                        <span><i class="fas fa-envelope"></i> farmly@gmail.com</span>
+                        
+                    </div>
+                </div>
+                <div class="footer-section links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact-form">
+                    <h3>Contact Us</h3>
+                    <form action="#">
+                        <input type="email" name="email" class="text-input contact-input" placeholder="Your email address...">
+                        <textarea name="message" class="text-input contact-input" placeholder="Your message..."></textarea>
+                        <button type="submit" class="btn btn-big contact-btn">
+                            <i class="fas fa-envelope"></i>
+                            Send
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; farmly.lk | Designed by G25 - Group 5
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+    
+        <p><a href="../Html/Page_editor.html">Visit My Page Editor</a></p>
+    </footer>
+    <script>
+        // Navbar functionality
+let isScrolled = false;
+let isMenuOpen = false;
+
+// Function to handle scroll
+function handleScroll() {
+    isScrolled = window.scrollY > 20;
+    updateNavbarStyle();
+}
+
+// Function to update navbar style based on scroll position
+function updateNavbarStyle() {
+    const navbar = document.querySelector('.main-nav');
+    if (isScrolled) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+}
+
+// Function to toggle mobile menu
+function toggleMobileMenu() {
+    isMenuOpen = !isMenuOpen;
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    
+    if (isMenuOpen) {
+        mobileMenu.classList.add('open');
+        menuIcon.classList.remove('fa-bars');
+        menuIcon.classList.add('fa-times');
+    } else {
+        mobileMenu.classList.remove('open');
+        menuIcon.classList.add('fa-bars');
+        menuIcon.classList.remove('fa-times');
+    }
+}
+
+// Add scroll event listener
+window.addEventListener('scroll', handleScroll);
+
+// Initialize navbar style on page load
+document.addEventListener('DOMContentLoaded', function() {
+    handleScroll();
+});
+
+    </script>
+</body>
+</html>

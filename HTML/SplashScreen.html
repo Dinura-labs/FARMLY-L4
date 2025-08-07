@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to farmly</title>
+    <link rel="icon" type="image" href="../Images/Icon.png">
+    <link rel="stylesheet" href="../CSS/SplashScreen.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="splash-container">
+        <div class="splash-content">
+            <div class="logo-container">
+                <img src="../Images/Farmly Logo Main.png" alt="Farmly Logo" class="logo">
+            </div>
+            <h1 class="brand-name"><span class="pacifico-font">farmly</span></h1>
+            <p class="tagline">Bringing Nature's Best to Your Plate</p>
+           
+            <div class="loader">
+                <div class="loader-bar"></div>
+            </div>
+           
+            <div class="enter-button">
+                <a href="HomePage.html" class="enter-link">
+                    <span>Enter Site</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+       
+        <div class="scroll-indicator" id="first-scroll">
+            <div class="scroll-text">Scroll to Explore</div>
+            <div class="scroll-icon">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+       
+        <div class="splash-features" id="features-section">
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Fresh Products</h3>
+                <p>Farm-to-table freshness with locally sourced fruits and vegetables</p>
+            </div>
+           
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Quick Delivery</h3>
+                <p>Same-day delivery to get fresh produce to your door</p>
+            </div>
+           
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Organic Options</h3>
+                <p>Sustainably grown produce for healthier living</p>
+            </div>
+        </div>
+
+        <div class="team-section" id="team-section">
+            <h2 class="section-title">Meet Our Team</h2>
+            
+            <div class="team-leader">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="../Images/Student_1.jpg" alt="Team Leader">
+                    </div>
+                    <h3>Dinura Sasmitha</h3>
+                    <p class="member-role">Team Leader</p>
+                    <p class="member-tasks">Splash Screen, Volunteer, Content page, Page Editor and Validation Page</p>
+                </div>
+            </div>
+            
+            <div class="scroll-more" id="team-scroll">
+                <div class="scroll-text">Scroll to see team members</div>
+                <div class="scroll-icon">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            
+            <div class="team-members" id="all-members">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="../Images/Student_2.jpg" alt="Team Member 2">
+                    </div>
+                    <h3>Sadewni Tharumila</h3>
+                    <p class="member-role">Student 2</p>
+                    <p class="member-tasks">Home Page, Table, Content page, Page Editor and Validation Page</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="../Images/Student_3.jpg" alt="Team Member 3">
+                    </div>
+                    <h3>Kavishka Amaranayaka</h3>
+                    <p class="member-role">Student 3</p>
+                    <p class="member-tasks">Feedback, Team, Content page, Page Editor and Validation Page</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="../Images/Student_4.jpg" alt="Team Member 4">
+                    </div>
+                    <h3>Sanupa</h3>
+                    <p class="member-role">Student 4</p>
+                    <p class="member-tasks">User Profile, Sitemap, Content page, Page Editor and Validation Page</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate loading
+            const loaderBar = document.querySelector('.loader-bar');
+            let width = 0;
+           
+            const loadingInterval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(loadingInterval);
+                    document.querySelector('.enter-button').classList.add('show');
+                } else {
+                    width += 1;
+                    loaderBar.style.width = width + '%';
+                }
+            }, 20);
+           
+            // Show enter button after loading completes
+            setTimeout(() => {
+                clearInterval(loadingInterval);
+                loaderBar.style.width = '100%';
+                document.querySelector('.enter-button').classList.add('show');
+            }, 2000);
+            
+            // Add smooth scroll for all scroll indicators
+            document.getElementById('first-scroll').addEventListener('click', function() {
+                document.getElementById('features-section').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            document.getElementById('team-scroll').addEventListener('click', function() {
+                document.getElementById('all-members').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Handle scroll animations
+            window.addEventListener('scroll', function() {
+                // Hide the first scroll indicator after scrolling
+                if (window.scrollY > 300) {
+                    document.getElementById('first-scroll').style.opacity = '0';
+                } else {
+                    document.getElementById('first-scroll').style.opacity = '1';
+                }
+                
+                // Add animation to team members when they come into view
+                const teamSection = document.getElementById('team-section');
+                const teamPosition = teamSection.getBoundingClientRect().top;
+                
+                if (teamPosition < window.innerHeight - 100) {
+                    teamSection.classList.add('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
